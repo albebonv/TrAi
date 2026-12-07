@@ -2,6 +2,8 @@
 
 **TrAi** (*Tray Bar AI Translator*) is a lightweight cross-platform desktop application built with **Tauri v2**, **Vanilla TypeScript**, and **Modern CSS** for simultaneous multi-language text translation powered by AI APIs. It lives quietly in your system tray / menu bar across **macOS, Windows, and Linux**.
 
+[![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://paypal.me/albebonv)
+
 ## Features
 
 - **Native System Tray Integration (macOS, Windows, Linux)**:
