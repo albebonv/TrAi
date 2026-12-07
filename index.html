@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem("trai:color-scheme") ?? "light dark";
+      } catch {}
+    </script>
+    <title>TrAi — Tray Bar AI Translator</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="24" height="24" fill-rule="evenodd" clip-rule="evenodd">
+            <g transform="translate(0, 17.990757) scale(0.148593) translate(-141.505, -152.027)">
+              <path d="M149.167,324.92C144.775,321.501 139.271,318.039 142.451,317.386C160.692,313.645 244.207,297.327 245.461,297.769C247.61,298.528 246.274,299.626 247.93,383.492C248.33,403.713 250.663,409.992 246.2,405.909C245.656,405.411 243.63,403.794 243.404,403.613C241.841,402.298 227.655,390.353 223.384,387.758C216.773,383.739 190.512,481.184 285.597,509.141C324.659,520.627 414.249,510.74 449.67,419.567C474.007,356.922 508.152,255.963 524.923,227.75C542.974,197.384 567.563,176.551 594.808,164.537C673.358,129.899 773.975,168.574 803.562,263.481C823.264,326.681 795.427,377 790.672,385.596C786.765,392.659 790.321,393.022 803.126,403.948C814.64,413.773 815.072,414.243 814.195,415.147C813.591,415.77 740.151,428.21 713.499,433.495C710.272,434.135 708.666,435.761 708.559,432.493C707.167,389.989 708.382,390.065 706.838,347.49C706.075,326.464 704.701,321.013 707.689,324.205C708.492,325.064 730.496,344.275 731.499,344.504C734.953,345.295 740.208,321.426 739.621,305.497C737.105,237.216 663.252,201.698 611.213,236.07C583.346,254.475 581.106,269.775 539.543,379.516C511.407,453.805 495.182,522.058 400.326,565.096C328.144,597.846 208.994,592.254 159.155,488.657C130.066,428.189 151.363,373.926 154.988,364.689C160.061,351.764 166.766,340.415 166.164,339.7C162.669,335.545 151.808,327.043 149.167,324.92Z" fill="rgb(93,152,232)" />
+              <path d="M579.515,325.507C591.731,291.709 592.192,291.905 593.57,289.519C601.084,269.985 612.037,260.274 614.28,258.285C619.261,254.237 619.076,253.765 620.485,253.834C622.212,253.919 645.573,319.324 662.361,362.554C682.874,415.377 709.666,485.685 713.75,496.404C736.441,555.952 740.216,559.125 735.478,559.198C691.811,559.878 677.907,559.56 662.865,548.024C643.423,533.114 636.058,494.684 626.102,471.681C624.819,468.717 617.29,469.668 615.499,469.66C526.906,469.28 526.88,469.332 526.729,469.207C524.947,467.733 526.409,467.422 529.058,461.181C529.397,459.999 545.742,416.316 547.201,412.418C549.115,407.097 549.25,406.956 549.598,406.592C551.159,404.961 598.404,406.658 600.7,405.94C603.2,405.159 602.041,403.801 591.182,374.614C585.152,358.407 585.025,358.568 578.973,342.316C575.901,334.069 576.301,333.755 579.515,325.507Z" fill="rgb(157,115,247)" />
+              <path d="M295.439,491.785C291.779,490.735 289.956,492.319 289.78,488.479C289.633,485.28 289.198,250.861 289.088,250.663C288.273,249.205 287.633,250 192.499,249.745C164.628,249.67 163.014,250.375 162.91,247.475C162.282,229.908 159.919,187.561 204.453,176.302C209.251,175.089 209.338,175.128 382.501,174.847C391.296,174.833 490.956,174.672 492.441,174.895C495.72,175.39 493.567,201.58 492.066,208.399C487.664,228.396 469.375,248.753 441.505,249.66C424.508,250.213 369.233,248.784 368.341,250.38C368.321,250.417 367.323,250.41 367.278,401.499C367.254,482.218 367.145,482.449 366.248,483.155L360.59,485.76C344.17,492.057 325.329,498.021 295.439,491.785Z" fill="rgb(67,179,248)" />
+            </g>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">TrAi</h1>
+          <span id="active-provider-badge" class="provider-chip">Gemini</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="select-shell select-shell-header">
+          <label for="header-model-select" id="header-model-label" class="visually-hidden">Active AI model</label>
+          <svg class="select-leading-icon" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+          </svg>
+          <select id="header-model-select" name="model" class="custom-select model-select"></select>
+          <span class="select-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </div>
+
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="icon-btn"
+          aria-label="Toggle light or dark theme"
+        >
+          <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span id="theme-toggle-label" class="btn-text-desktop">Light</span>
+        </button>
+
+        <button
+          type="button"
+          id="open-settings-btn"
+          class="settings-btn"
+          aria-label="Settings"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span id="open-settings-label">Settings</span>
+          <span id="api-key-warning-badge" class="warning-dot" hidden>
+            <span aria-hidden="true">!</span>
+            <span id="api-key-warning-sr" class="visually-hidden">Warning: API Key not configured</span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Inline Error Banner -->
+      <div id="error-banner" class="error-banner" role="alert" hidden>
+        <div class="error-banner-content">
+          <svg class="error-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <p id="error-banner-text" class="error-banner-text"></p>
+        </div>
+        <div class="error-banner-actions">
+          <button type="button" id="error-open-settings-btn" class="btn-subtle" hidden>
+            Configure API Key
+          </button>
+          <button type="button" id="error-dismiss-btn" class="icon-btn-sm" aria-label="Dismiss error alert">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Target Languages Pill Bar -->
+      <section class="languages-bar-card" aria-labelledby="target-langs-heading">
+        <div class="languages-bar-header">
+          <div class="languages-bar-title-group">
+            <h2 id="target-langs-heading" class="section-label">Target languages</h2>
+            <span id="selected-langs-count" class="count-chip">0 active</span>
+          </div>
+          <div class="languages-bar-tools">
+            <button type="button" id="select-all-langs-btn" class="link-btn">Select all</button>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <button type="button" id="manage-langs-shortcut-btn" class="link-btn">Manage languages</button>
+          </div>
+        </div>
+        <div id="language-pills-container" class="language-pills" role="group" aria-labelledby="target-langs-heading"></div>
+      </section>
+
+      <!-- Source Input & Custom Instructions -->
+      <form id="translate-form" class="composer-card" novalidate>
+        <div class="composer-header">
+          <div class="composer-label-row">
+            <label for="source-input" id="source-input-label" class="section-label">Source text</label>
+            <span id="format-badge" class="format-badge" data-format="plain">Plain text</span>
+          </div>
+          <div class="composer-tools">
+            <span id="char-counter" class="char-counter">0 characters</span>
+            <button
+              type="button"
+              id="clear-source-btn"
+              class="btn-clear"
+              disabled
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              </svg>
+              <span id="clear-source-label">Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <textarea
+          id="source-input"
+          name="sourceText"
+          class="source-textarea"
+          dir="auto"
+          rows="5"
+          placeholder="Paste or type plain text, HTML (<div class=&quot;hero&quot;>...</div>), or Markdown..."
+        ></textarea>
+
+        <!-- Output Formality Slider (Very formal <-> Match input <-> Very informal) -->
+        <div class="formality-box">
+          <div class="formality-header">
+            <label for="formality-slider" class="instructions-label">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <circle cx="9" cy="6" r="2" />
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <circle cx="15" cy="12" r="2" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+                <circle cx="11" cy="18" r="2" />
+              </svg>
+              <span id="formality-label">Output formality</span>
+            </label>
+            <span id="formality-current-badge" class="formality-badge">Match input</span>
+          </div>
+
+          <input
+            type="range"
+            id="formality-slider"
+            name="formality"
+            class="formality-slider"
+            min="0"
+            max="4"
+            step="1"
+            value="2"
+            aria-valuetext="Match input"
+          />
+
+          <div class="formality-steps">
+            <button type="button" class="formality-step-btn" data-step="0">Very formal</button>
+            <button type="button" class="formality-step-btn" data-step="1">Formal</button>
+            <button type="button" class="formality-step-btn" data-step="2" data-active="true">Match input</button>
+            <button type="button" class="formality-step-btn" data-step="3">Informal</button>
+            <button type="button" class="formality-step-btn" data-step="4">Very informal</button>
+          </div>
+        </div>
+
+        <div class="instructions-row">
+          <div class="instructions-header-row">
+            <label for="custom-instructions" class="instructions-label">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+              <span id="custom-instructions-label">Additional instructions (optional)</span>
+            </label>
+            <button type="button" id="saved-rules-badge" class="saved-rules-chip" hidden>
+              Saved rules active
+            </button>
+          </div>
+          <input
+            type="text"
+            id="custom-instructions"
+            name="customInstructions"
+            class="instructions-input"
+            dir="auto"
+            placeholder="Extra context for this translation only (e.g. checkout button label, keep short)..."
+          />
+        </div>
+
+        <div class="composer-footer">
+          <p class="shortcut-hint">
+            <span id="shortcut-prefix">Shortcut:</span>
+            <kbd id="shortcut-kbd">⌘ + Enter</kbd>
+            <span aria-hidden="true">·</span>
+            <span id="tray-background-hint">Stays active in the tray bar when closing the window</span>
+          </p>
+          <div class="translate-btn-group">
+            <button
+              type="button"
+              id="cancel-translate-btn"
+              class="btn-secondary"
+              hidden
+            >
+              Cancel
+            </button>
+            <button type="submit" id="translate-btn" class="btn-primary">
+              <span class="spinner" id="translate-spinner" aria-hidden="true" hidden></span>
+              <svg id="translate-icon" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 8 6 6" />
+                <path d="m4 14 6-6 2-3" />
+                <path d="M2 5h12" />
+                <path d="M7 2h1" />
+                <path d="m22 22-5-10-5 10" />
+                <path d="M14 18h6" />
+              </svg>
+              <span id="translate-btn-label">Translate simultaneously</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Translation Metadata Bar -->
+      <div id="metadata-bar" class="metadata-bar" role="status" aria-live="polite" hidden>
+        <div class="meta-item">
+          <span id="meta-model-label" class="meta-key">Model:</span>
+          <strong id="meta-model" class="meta-val">—</strong>
+        </div>
+        <span class="meta-divider" aria-hidden="true">•</span>
+        <div class="meta-item">
+          <span id="meta-duration-label" class="meta-key">Response time:</span>
+          <strong id="meta-duration" class="meta-val">—</strong>
+        </div>
+        <span class="meta-divider" aria-hidden="true">•</span>
+        <div class="meta-item">
+          <span id="meta-format-label" class="meta-key">Detected format:</span>
+          <strong id="meta-format" class="meta-val">—</strong>
+        </div>
+      </div>
+
+      <!-- Output Cards Grid -->
+      <section class="results-section" aria-labelledby="results-heading">
+        <h2 id="results-heading" class="visually-hidden">Generated translations</h2>
+        <div id="results-grid" class="results-grid"></div>
+      </section>
+    </main>
+
+    <!-- Simplified Modal Settings Dialog -->
+    <dialog id="settings-dialog" class="settings-dialog" closedby="any" aria-labelledby="settings-title">
+      <div class="dialog-header">
+        <h1 id="settings-title" class="dialog-title">Settings</h1>
+        <form method="dialog">
+          <button type="submit" value="close" id="dialog-close-x-btn" class="icon-btn-sm" aria-label="Close settings">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="dialog-body">
+        <!-- Interface Language Section -->
+        <fieldset class="settings-fieldset">
+          <legend id="legend-interface" class="settings-legend">Interface</legend>
+          <div class="field-group">
+            <label for="settings-ui-lang-select" id="settings-ui-lang-label" class="field-label">Interface language</label>
+            <div class="select-shell select-shell-field">
+              <svg class="select-leading-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                <path d="M2 12h20" />
+              </svg>
+              <select id="settings-ui-lang-select" name="uiLanguage" class="custom-select field-select"></select>
+              <span class="select-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Global Clipboard Shortcuts Section -->
+        <fieldset class="settings-fieldset">
+          <legend id="legend-clipboard-shortcut" class="settings-legend">Clipboard Shortcut</legend>
+
+          <div class="field-group">
+            <label for="shortcut-recorder-btn" id="settings-shortcut-label" class="field-label">Auto-translate clipboard (from any app)</label>
+            <div class="shortcut-recorder-row">
+              <button
+                type="button"
+                id="shortcut-recorder-btn"
+                class="shortcut-recorder-btn"
+                aria-pressed="false"
+                dir="ltr"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="M6 8h.001M10 8h.001M14 8h.001M18 8h.001M8 12h.001M12 12h.001M16 12h.001M7 16h10" />
+                </svg>
+                <span id="shortcut-recorder-text" class="shortcut-recorder-text">Ctrl + Shift + C</span>
+              </button>
+              <button type="button" id="reset-shortcut-btn" class="btn-secondary">
+                Default (Ctrl+Shift+C)
+              </button>
+              <button type="button" id="disable-shortcut-btn" class="btn-clear">
+                Disable
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="quick-overlay-recorder-btn" id="settings-quick-overlay-label" class="field-label">Quick overlay: translate &amp; replace clipboard</label>
+            <div class="shortcut-recorder-row">
+              <button
+                type="button"
+                id="quick-overlay-recorder-btn"
+                class="shortcut-recorder-btn"
+                aria-pressed="false"
+                dir="ltr"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="M6 8h.001M10 8h.001M14 8h.001M18 8h.001M8 12h.001M12 12h.001M16 12h.001M7 16h10" />
+                </svg>
+                <span id="quick-overlay-recorder-text" class="shortcut-recorder-text">Ctrl + Alt + Shift + C</span>
+              </button>
+              <button type="button" id="reset-quick-overlay-btn" class="btn-secondary">
+                Default (Ctrl+Alt+Shift+C)
+              </button>
+              <button type="button" id="disable-quick-overlay-btn" class="btn-clear">
+                Disable
+              </button>
+            </div>
+          </div>
+
+          <p id="shortcut-error" class="inline-field-error" role="alert" hidden></p>
+        </fieldset>
+
+        <!-- AI Provider & API Key Section -->
+        <fieldset class="settings-fieldset">
+          <legend id="legend-ai" class="settings-legend">AI Service &amp; API Credentials</legend>
+
+          <div class="field-group">
+            <label for="settings-provider-select" id="settings-provider-label" class="field-label">Active AI service</label>
+            <div class="select-shell select-shell-field">
+              <svg class="select-leading-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5Z" />
+                <path d="m2 17 10 5 10-5" />
+                <path d="m2 12 10 5 10-5" />
+              </svg>
+              <select id="settings-provider-select" name="provider" class="custom-select field-select">
+                <option value="gemini" id="opt-provider-gemini">Google Gemini</option>
+                <option value="openai" id="opt-provider-openai">OpenAI</option>
+                <option value="anthropic" id="opt-provider-anthropic">Anthropic Claude</option>
+                <option value="custom" id="opt-provider-custom">OpenAI Compatible / Ollama</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <div id="custom-baseurl-group" class="field-group" hidden>
+            <label for="settings-base-url" id="settings-baseurl-label" class="field-label">API Endpoint Base URL</label>
+            <input
+              type="url"
+              id="settings-base-url"
+              name="baseUrl"
+              class="field-input"
+              dir="ltr"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="http://localhost:11434/v1"
+            />
+            <div class="preset-chips">
+              <button type="button" id="preset-ollama-btn" class="preset-chip" data-preset-url="http://localhost:11434/v1">Local Ollama</button>
+              <button type="button" class="preset-chip" data-preset-url="https://openrouter.ai/api/v1">OpenRouter</button>
+              <button type="button" class="preset-chip" data-preset-url="https://api.groq.com/openai/v1">Groq</button>
+              <button type="button" class="preset-chip" data-preset-url="http://localhost:1234/v1">LM Studio</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="settings-api-key" id="settings-api-key-label" class="field-label">Gemini API Key</label>
+            <div class="password-input-row">
+              <input
+                type="password"
+                id="settings-api-key"
+                name="apiKey"
+                class="field-input"
+                dir="ltr"
+                aria-describedby="toggle-key-warning"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="AIzaSy..."
+              />
+              <button
+                type="button"
+                id="toggle-api-key-visibility-btn"
+                class="btn-secondary password-toggle-btn"
+                aria-pressed="false"
+                aria-label="Show API Key"
+              >
+                <svg class="eye-icon eye-open" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="eye-icon eye-closed" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+                  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+                  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+                  <path d="m2 2 20 20" />
+                </svg>
+                <span id="toggle-key-text">Show</span>
+              </button>
+              <span id="toggle-key-warning" class="visually-hidden">
+                Warning: this displays your API Key in plain text on screen.
+              </span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="models-header-row">
+              <label for="settings-custom-model" id="settings-models-label" class="field-label">Available models in header</label>
+              <button type="button" id="refresh-models-btn" class="link-btn">
+                Load models from API
+              </button>
+            </div>
+            <div class="add-model-row">
+              <input
+                type="text"
+                id="settings-custom-model"
+                class="field-input"
+                dir="ltr"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="Add model ID (e.g. gemini-2.5-pro, gpt-4.1...)"
+              />
+              <button type="button" id="add-custom-model-btn" class="btn-secondary">
+                Add model
+              </button>
+            </div>
+            <p id="models-feedback" class="settings-feedback" role="status" aria-live="polite" hidden></p>
+          </div>
+        </fieldset>
+
+        <!-- Persistent Additional Instructions Section -->
+        <fieldset class="settings-fieldset">
+          <legend id="legend-saved-instructions" class="settings-legend">Additional Instructions</legend>
+          <div class="field-group">
+            <label for="settings-saved-instructions" id="settings-saved-instructions-label" class="field-label">Recurring translation rules</label>
+            <textarea
+              id="settings-saved-instructions"
+              name="savedInstructions"
+              class="source-textarea settings-instructions-textarea"
+              dir="auto"
+              rows="3"
+              placeholder="E.g. Never translate brand names 'TrAi' or 'Acme', keep {{name}} placeholders intact..."
+            ></textarea>
+          </div>
+        </fieldset>
+
+        <!-- Languages Configuration Section -->
+        <fieldset class="settings-fieldset">
+          <legend id="legend-languages" class="settings-legend">Target Languages</legend>
+
+          <ul id="settings-languages-list" class="settings-lang-list" role="list"></ul>
+
+          <div class="add-lang-box">
+            <div class="add-lang-inputs">
+              <div class="field-col-code">
+                <label for="new-lang-code" id="new-lang-code-label" class="field-label-sm">Code</label>
+                <input
+                  type="text"
+                  id="new-lang-code"
+                  class="field-input"
+                  dir="ltr"
+                  maxlength="8"
+                  autocorrect="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  placeholder="PT"
+                />
+              </div>
+              <div class="field-col-name">
+                <label for="new-lang-name" id="new-lang-name-label" class="field-label-sm">Language name</label>
+                <input
+                  type="text"
+                  id="new-lang-name"
+                  class="field-input"
+                  dir="auto"
+                  maxlength="40"
+                  placeholder="Portuguese"
+                />
+              </div>
+              <div class="field-col-btn">
+                <button type="button" id="add-lang-btn" class="btn-secondary">
+                  + Add
+                </button>
+              </div>
+            </div>
+            <p id="lang-form-error" class="inline-field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="restore-langs-row">
+            <button type="button" id="restore-default-langs-btn" class="btn-subtle">
+              Restore defaults (IT, DE, EN, FR, ES)
+            </button>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="dialog-footer">
+        <span id="autosave-note" class="autosave-note">Saved automatically on this device</span>
+        <form method="dialog">
+          <button type="submit" value="done" id="dialog-close-footer-btn" class="btn-primary">Close (Esc)</button>
+        </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
