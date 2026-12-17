@@ -70,7 +70,16 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: "TrAi v__VERSION__"
-          releaseBody: "Cross-platform installers for TrAi (macOS, Windows, Linux)."
+          releaseBody: |
+            Cross-platform installers for **TrAi** (macOS Apple Silicon & Intel, Windows, Linux).
+
+            ### macOS First-Launch Note (Gatekeeper)
+            Because TrAi is open-source software built without a paid Apple Developer notarization certificate, macOS Apple Silicon (M1/M2/M3/M4) may report *"TrAi is damaged and can't be opened"* after downloading via a browser.
+            1. Open the `.dmg` and drag **TrAi** into **Applications** (`/Applications`).
+            2. Run once in Terminal to remove the download quarantine flag:
+               ```bash
+               xattr -cr /Applications/TrAi.app
+               ```
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}

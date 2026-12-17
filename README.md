@@ -4,6 +4,20 @@
 
 [![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://paypal.me/albebonv)
 
+## Installation
+
+Download the latest installer for your operating system from the [GitHub Releases](https://github.com/albebonv/TrAi/releases) page:
+
+- **macOS**:
+  - `TrAi_*_aarch64.dmg` for **Apple Silicon** (M1 / M2 / M3 / M4)
+  - `TrAi_*_x64.dmg` for **Intel** Macs
+  - **First-launch note (macOS Gatekeeper)**: TrAi is distributed as free open-source software without a paid Apple Developer notarization certificate. After dragging **TrAi.app** into `/Applications`, run this one-time command in Terminal to clear the browser download quarantine flag (otherwise macOS Apple Silicon reports *"TrAi is damaged and can't be opened"*):
+    ```bash
+    xattr -cr /Applications/TrAi.app
+    ```
+- **Windows**: `TrAi_*_x64-setup.exe` (NSIS) or `TrAi_*_x64_en-US.msi` (if SmartScreen prompts on first run, click **More info → Run anyway**).
+- **Linux**: `.deb` (Debian/Ubuntu), `.rpm` (Fedora/RHEL), or `.AppImage` (`chmod +x TrAi_*.AppImage`).
+
 ## Features
 
 - **Native System Tray Integration (macOS, Windows, Linux)**:
